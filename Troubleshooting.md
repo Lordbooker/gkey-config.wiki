@@ -27,10 +27,11 @@ complete logout is needed ([[Installation]]).
 Open an [issue](https://github.com/Lordbooker/gkey-config/issues) and attach
 
 * the daemon log: `journalctl --user -u gkeyd -b`,
-* for a G13 the output of
-  [`scripts/probe-g13.sh`](https://github.com/Lordbooker/gkey-config/blob/main/scripts/probe-g13.sh),
-* for other devices the output of `grep -H . /sys/class/input/event*/device/name` and
-  `ls /sys/class/leds`.
+* the output of
+  [`scripts/probe-device.sh`](https://github.com/Lordbooker/gkey-config/blob/main/scripts/probe-device.sh)
+  (all supported devices: input devices, LEDs, LCD node, access rights; no root needed). With
+  `--events` it also records the keys you press, which is what is needed to confirm the key
+  layout of an untested device.
 
 Owners of a G510, G15, G15 v2 or G11: a short report whether the keys, the LEDs and the LCD work
 helps to mark the device as tested.

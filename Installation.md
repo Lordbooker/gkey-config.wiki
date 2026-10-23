@@ -60,6 +60,23 @@ Without membership in `gkey` everything except the LEDs works. To add a user by 
 On keyboards (G11, G15, G15 v2, G510) the udev rule only opens the interface with the gaming keys
 and the LCD; the normal keyboard is never touched.
 
+### Security note: `/dev/uinput`
+
+The daemon sends the configured keys through a virtual input device, so the udev rule gives the
+logged-in user access to `/dev/uinput`. With that access every program of this user can create
+virtual keyboards and type into any window, including password prompts. On Wayland this bypasses
+the separation of input that the compositor otherwise provides. Steam's controller support needs
+and grants the same access.
+
+Only programs running as your user can use it; other users of the computer cannot. If that is not
+acceptable on a computer, do not install gkey-config there.
+
+### Hardening of the daemon
+
+The systemd user unit restricts the daemon to the system calls of normal services, to local
+sockets (D-Bus, udev events), without new privileges; files it creates are only readable by your
+user.
+
 ## Upgrade and removal
 
 After an upgrade, restart a running daemon: `systemctl --user restart gkeyd`.
