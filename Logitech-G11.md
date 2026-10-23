@@ -1,7 +1,7 @@
 # Logitech G11
 
 **Status:** untested – described from the kernel driver `hid-lg-g15`, no test hardware. Supported
-by the kernel since Linux 5.5. USB ID `046d:c225`.
+by the kernel since Linux 5.7. USB ID `046d:c225`.
 
 The kernel treats the G11 as "a G15 without the LCD". gkey-config shows only the keys the G11
 actually has.

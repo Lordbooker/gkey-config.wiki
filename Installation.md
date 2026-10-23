@@ -3,7 +3,7 @@
 ## Requirements
 
 * The kernel driver `hid-lg-g15` must drive the device. The G13 needs **Linux 6.19 or newer**;
-  G11, G15, G15 v2 and G510 are supported by the kernel since Linux 5.5.
+  G15, G15 v2 and G510 are supported by the kernel since Linux 5.5, the G11 since Linux 5.7.
 * The packages are built for distribution releases that ship Linux 6.19 or newer.
 * Target desktops are KDE Plasma and GNOME on Wayland; nothing below the application depends on the
   display server.

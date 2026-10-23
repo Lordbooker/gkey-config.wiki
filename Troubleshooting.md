@@ -8,7 +8,7 @@
 
 The status bar of the application names the reason when the device is plugged in but not usable:
 
-* the kernel is too old (G13: Linux 6.19; other devices: Linux 5.5),
+* the kernel is too old (G13: Linux 6.19; G11: Linux 5.7; G15, G15 v2, G510: Linux 5.5),
 * the kernel driver `hid-lg-g15` does not drive the device,
 * another program (e.g. linux-g13-driver) uses the device directly – stop it and replug the device.
 
