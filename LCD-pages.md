@@ -9,6 +9,7 @@ Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]]
 
 | Page | Content |
 |---|---|
+| Start animation | a flame wall burns the start image and reveals Tux and the device name (about 9 s); see below |
 | Status | device, profile, layer M1–M3, "REC" while recording |
 | System | load of CPU, RAM, GPU and VRAM as bars with percentages; CPU and GPU temperature, used RAM and VRAM |
 | Clock | time with seconds, day and date in your language |
@@ -17,6 +18,20 @@ Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]]
 The *LCD* tab chooses the enabled pages and their order (global for all devices), shows a preview
 and can show a page on the device. The round button BD shows the next page; other keys can be bound
 to *LCD page* actions (next, previous or a specific page).
+
+## Start animation
+
+The flame intro known from linux-g13-driver. On the G13 it starts with the firmware's "G13"
+logo, on G15, G15 v2 and G510 with a dark display; at the end Tux and the device name appear.
+
+* It is the first entry in the LCD tab and cannot be moved; untick it to switch it off.
+* When enabled it plays every time the device connects – when the daemon starts at login, after
+  replugging and after waking up – and its final image stays until you switch to the next page.
+* It is not part of the pages the round button goes through; "next" goes to the first page.
+* A text from a script interrupts it; after a temporary text it continues.
+* `LcdPage s intro` (D-Bus) or *Show this page on the device* plays it again.
+
+New installations have it enabled; after an update from an older version it is listed unticked.
 
 ## System page
 
