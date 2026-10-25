@@ -22,7 +22,7 @@ whether it works – see [[Troubleshooting]].
 
 * [[Installation]] – packages, first start, upgrade and removal
 * [[Usage]] – profiles, layers, key bindings, macros, backlight
-* [[LCD pages]] – status, system, clock and text page
+* [[LCD pages]] – start animation, status, system, CPU, AMD and NVIDIA GPU, clock and text page
 * [[Scripting with D-Bus]] – control the daemon from scripts
 * [[Files and formats]] – where profiles and macros live, file formats
 * [[Troubleshooting]] – logs, diagnosis, reporting problems

@@ -12,6 +12,9 @@ Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]]
 | Start animation | a flame wall burns the start image and reveals Tux and the device name (about 9 s); see below |
 | Status | device, profile, layer M1–M3, "REC" while recording |
 | System | load of CPU, RAM, GPU and VRAM as bars with percentages; CPU and GPU temperature, used RAM and VRAM |
+| CPU | load, all CPU temperatures, the clock of each logical CPU (thread) as a bar; off by default |
+| AMD GPU | load, core and memory clock, all temperatures, VRAM, power, fan; off by default |
+| NVIDIA GPU | load, core and memory clock, temperature, VRAM, power, fan; off by default, untested |
 | Clock | time with seconds, day and date in your language |
 | Text | text from scripts, up to five lines ([[Scripting with D-Bus]]) |
 
@@ -41,6 +44,35 @@ New installations have it enabled; after an update from an older version it is l
   the most VRAM. Intel graphics have no load value in sysfs; NVIDIA is not supported yet.
 * Without a supported GPU the page shows CPU, RAM and swap (if configured).
 * The values are refreshed once per second, only while the page is shown.
+
+## CPU page
+
+* Top row: load and all temperatures of the CPU sensor (`k10temp`, `zenpower` or `coretemp`),
+  e.g. `CPU 5% Tctl 45° CCD1 29°`. If they do not fit, the values after the first are combined
+  (`70° 61/63/60°`).
+* Below, over the whole width: one bar per logical CPU (every thread, so 16 bars on an 8-core CPU
+  with SMT), from 0 up to the highest clock of the CPU. The bars get narrower with more CPUs: with a
+  gap between them up to 52, one pixel each up to 158; with more, one bar stands for several CPUs
+  and shows the highest clock among them.
+* Needs `cpufreq` (`/sys/devices/system/cpu/cpu*/cpufreq`); without it the page says so.
+
+## GPU pages
+
+| Row | AMD GPU (`amdgpu`) | NVIDIA GPU (NVML) |
+|---|---|---|
+| 1 | load as bar and percent | load as bar and percent |
+| 2 | core and memory clock (MHz) | graphics and memory clock (MHz) |
+| 3 | all temperatures (edge, junction, mem) | GPU temperature |
+| 4 | VRAM as bar, used/total | VRAM as bar, used/total |
+| 5 | power (W), fan (rpm) | power (W), fan (%) |
+
+* AMD: the card with the most VRAM, read from sysfs and hwmon.
+* NVIDIA: the first GPU, read through NVML (`libnvidia-ml.so.1`), which comes with the proprietary
+  NVIDIA driver (on Arch `nvidia-utils`); nouveau is not supported. NVML gives consumer cards no
+  hotspot or memory temperature. Not tested on hardware yet – feedback is welcome.
+* Values the driver does not report are shown as `--` or left out. Without the GPU the page shows
+  the reason, e.g. `no NVIDIA driver (NVML)`.
+* Values are refreshed once per second, only while the page is shown.
 
 ## Text page
 
