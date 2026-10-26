@@ -50,8 +50,11 @@ New installations have it enabled; after an update from an older version it is l
 * Top row: load and all temperatures of the CPU sensor (`k10temp`, `zenpower` or `coretemp`),
   e.g. `CPU 5% Tctl 45° CCD1 29°`. If they do not fit, the values after the first are combined
   (`70° 61/63/60°`).
+* Intel (`coretemp`, untested): besides the package it has a temperature per core; only the
+  hottest core is shown, e.g. `CPU 23% Pkg 61° Max 68°`.
 * Below, over the whole width: one bar per logical CPU (every thread, so 16 bars on an 8-core CPU
-  with SMT), from 0 up to the highest clock of the CPU. The bars get narrower with more CPUs: with a
+  with SMT), from 0 up to the highest clock of the CPU (on Intel CPUs with P- and E-cores the
+  highest of all cores). The bars get narrower with more CPUs: with a
   gap between them up to 52, one pixel each up to 158; with more, one bar stands for several CPUs
   and shows the highest clock among them.
 * Needs `cpufreq` (`/sys/devices/system/cpu/cpu*/cpufreq`); without it the page says so.
