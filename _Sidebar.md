@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[Installation]]
+* [[Steam Deck]]
 * [[Usage]]
 * [[LCD pages]]
 * [[Scripting with D-Bus]]

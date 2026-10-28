@@ -21,6 +21,7 @@ whether it works – see [[Troubleshooting]].
 ## Pages
 
 * [[Installation]] – packages, first start, upgrade and removal
+* [[Steam Deck]] – installation on SteamOS (untested)
 * [[Usage]] – profiles, layers, key bindings, macros, backlight
 * [[LCD pages]] – start animation, status, system, CPU, AMD and NVIDIA GPU, clock and text page
 * [[Scripting with D-Bus]] – control the daemon from scripts
