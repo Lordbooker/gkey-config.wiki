@@ -30,7 +30,7 @@ Model IDs: `g13`, `g510`, `g15`, `g15v2`, `g11`.
 | `RunMacro(s name) → b`, `StopMacros()` | run a macro, stop all running macros |
 | `SetRecording(b)` | MR LED and recording state |
 | `LcdText(s text, i seconds)` | text page, lines separated by newline characters; seconds 0 = until the page is changed |
-| `LcdPage(s page)` | `next`, `previous`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`, `intro` (plays the start animation) |
+| `LcdPage(s page)` | `next`, `previous`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`, `profile`, `intro` (plays the start animation) |
 | `CalibrateStick(s model) → b` | G13: the current stick position becomes the rest position |
 
 ## Signals

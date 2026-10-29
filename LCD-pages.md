@@ -10,6 +10,7 @@ Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]]
 | Page | Content |
 |---|---|
 | Start animation | a flame wall burns the start image and reveals Tux and the device name (about 9 s); see below |
+| Profile name | the name of the profile, large, for 3 seconds when the profile changes; see below |
 | Status | device, profile, layer M1–M3, "REC" while recording |
 | System | load of CPU, RAM, GPU and VRAM as bars with percentages; CPU and GPU temperature, used RAM and VRAM |
 | CPU | load, all CPU temperatures, the clock of each logical CPU (thread) as a bar; off by default |
@@ -36,6 +37,26 @@ logo, on G15, G15 v2 and G510 with a dark display; at the end Tux and the device
 
 New installations have it enabled; after an update from an older version it is listed unticked.
 
+
+## Profile name
+
+When you switch to another profile (with a key, in the application or over D-Bus), the LCD shows
+its name for 3 seconds and then returns to the page that was shown before. A change of the layer
+(M1–M3) and the first profile after connecting do not show it. Untick *Profile name* in the LCD tab
+to switch it off; it is not part of the pages the round button goes through.
+
+The name is drawn as large as it fits:
+
+| Length | Size |
+|---|---|
+| up to 5 characters | largest, about the size of the G13 logo of the start animation |
+| 6, up to 8, up to 13 characters | one line, smaller step by step |
+| up to 26 characters with a space | two lines, broken at the space, e.g. "Elite" / "Dangerous" |
+| up to 26 characters without a fitting space | one small line |
+| longer | one small line, cut with `~` after 26 characters |
+
+New installations have the page enabled; after an update from an older version it is listed
+unticked.
 ## System page
 
 * CPU load from `/proc/stat`, RAM from `/proc/meminfo` (used = total − available).

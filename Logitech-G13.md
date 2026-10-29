@@ -31,7 +31,9 @@ The *Stick* tab sets the stick mode of the profile:
 | Scroll wheel | the stick scrolls vertically and horizontally; adjustable scroll speed |
 | Joystick | the stick is left to the system: games see a normal joystick, the stick buttons are not bound |
 
-Profiles without stick settings use *Joystick*.
+Profiles without stick settings use *Joystick*. Keys without effect in the selected mode are greyed
+out in the device picture: in *Joystick* the three stick buttons (they go to games unchanged), in
+all modes except *Keys* the four stick directions.
 
 **Dead zone:** movements inside the dead zone (default 25 % of the travel) are ignored. In mode
 *Keys* a direction is pressed above the dead zone and released slightly below it, so the stick does

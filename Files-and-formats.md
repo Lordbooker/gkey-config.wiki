@@ -72,7 +72,7 @@ released.
 { "lcd": { "pages": ["status", "system", "clock", "text"] } }
 ```
 
-Page names: `intro`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`.
+Page names: `intro`, `profile`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`.
 
 The complete design, including the device model files, is described in
 [docs/CONCEPT.md](https://github.com/Lordbooker/gkey-config/blob/main/docs/CONCEPT.md).
