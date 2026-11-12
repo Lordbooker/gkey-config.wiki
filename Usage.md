@@ -18,6 +18,13 @@ Closing the window keeps the tray icon running; the daemon works without the app
 shows tray icons only with the extension *AppIndicator and KStatusNotifierItem Support*
 (preinstalled on Ubuntu); without it the application simply runs without a tray icon.
 
+*Settings > Tray icon* (also in the menu of the tray icon, since 1.8.0) chooses how the icon
+looks: *In colour* (the default), *One colour, light* for dark panels or *One colour, dark* for
+light panels. The one-colour variants match desktops whose panel shows only such icons, such as
+GNOME.
+
+*Quit* asks before unsaved changes of a macro are lost (since 1.7.1).
+
 ## Profiles and layers
 
 * A profile holds the bindings of one device, any number of profiles per device.

@@ -4,7 +4,7 @@
 |---|---|
 | `~/.config/gkey-config/profiles/<model>/*.json` | profiles, one file each |
 | `~/.config/gkey-config/macros/*.json` | macros, shared by all profiles and devices |
-| `~/.config/gkey-config/settings.json` | LCD pages |
+| `~/.config/gkey-config/settings.json` | LCD pages, page after the start animation |
 | `~/.local/state/gkey-config/state.json` | active profile and layer, stick rest position |
 
 The files are plain JSON and may be edited by hand; the daemon reloads them on save. Members the
@@ -69,10 +69,15 @@ released.
 ## Settings
 
 ```json
-{ "lcd": { "pages": ["status", "system", "clock", "text"] } }
+{ "lcd": { "pages": ["intro", "status", "system", "clock", "text"], "afterIntro": "clock" } }
 ```
 
 Page names: `intro`, `profile`, `status`, `system`, `cpu`, `amdgpu`, `nvidia`, `clock`, `text`.
+
+`afterIntro` (since 1.8.0, optional) names the page shown 2 seconds after the start animation has
+ended; any page except `intro` and `profile`. Without it the final image of the animation stays.
+
+Profile and macro files larger than 4 MiB are ignored (since 1.7.1).
 
 The complete design, including the device model files, is described in
 [docs/CONCEPT.md](https://github.com/Lordbooker/gkey-config/blob/main/docs/CONCEPT.md).

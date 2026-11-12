@@ -19,8 +19,8 @@ Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]]
 | Clock | time with seconds, day and date in your language |
 | Text | text from scripts, up to five lines ([[Scripting with D-Bus]]) |
 
-The *LCD* tab chooses the enabled pages and their order (global for all devices), shows a preview
-and can show a page on the device. The round button BD shows the next page; other keys can be bound
+The *LCD* tab chooses the enabled pages and their order (global for all devices) and the page that
+follows the start animation, shows a preview and can show a page on the device. The round button BD shows the next page; other keys can be bound
 to *LCD page* actions (next, previous or a specific page).
 
 ## Start animation
@@ -30,7 +30,11 @@ logo, on G15, G15 v2 and G510 with a dark display; at the end Tux and the device
 
 * It is the first entry in the LCD tab and cannot be moved; untick it to switch it off.
 * When enabled it plays every time the device connects – when the daemon starts at login, after
-  replugging and after waking up – and its final image stays until you switch to the next page.
+  replugging and after waking up.
+* *After the start animation* in the LCD tab chooses what follows it (since 1.8.0): *The final
+  image stays* (the default) keeps the final image until you switch to the next page; any enabled
+  page is shown instead 2 seconds after the animation has ended. A page that is unticked later
+  no longer follows; the final image stays then.
 * It is not part of the pages the round button goes through; "next" goes to the first page.
 * A text from a script interrupts it; after a temporary text it continues.
 * `LcdPage s intro` (D-Bus) or *Show this page on the device* plays it again.
