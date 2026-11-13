@@ -31,15 +31,29 @@ logo, on G15, G15 v2 and G510 with a dark display; at the end Tux and the device
 * It is the first entry in the LCD tab and cannot be moved; untick it to switch it off.
 * When enabled it plays every time the device connects – when the daemon starts at login, after
   replugging and after waking up.
-* *After the start animation* in the LCD tab chooses what follows it (since 1.8.0): *The final
-  image stays* (the default) keeps the final image until you switch to the next page; any enabled
-  page is shown instead 2 seconds after the animation has ended. A page that is unticked later
-  no longer follows; the final image stays then.
 * It is not part of the pages the round button goes through; "next" goes to the first page.
 * A text from a script interrupts it; after a temporary text it continues.
 * `LcdPage s intro` (D-Bus) or *Show this page on the device* plays it again.
 
 New installations have it enabled; after an update from an older version it is listed unticked.
+
+### Page after the start animation
+
+*Since 1.8.0.* The list *After the start animation* in the LCD tab, below the list of pages,
+chooses what the LCD shows when the animation has ended:
+
+| Choice | Result |
+|---|---|
+| *The final image stays* (default) | Tux and the device name stay until you switch to the next page |
+| an enabled page, e.g. *Clock* | that page appears 2 seconds after the animation has ended |
+
+* The list offers only the enabled pages (not the start animation and the profile name). It is
+  greyed out while the start animation is switched off.
+* The choice also applies when the animation is played again (D-Bus, *Show this page on the
+  device*) and after a text or the profile name interrupted it.
+* If the chosen page is unticked later, the final image stays again; the choice is kept and
+  applies once the page is ticked again.
+* Stored as `afterIntro` in `settings.json`, see [[Files and formats]].
 
 
 ## Profile name
