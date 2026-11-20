@@ -66,6 +66,23 @@ Steps: `press`, `release`, `tap` (press, wait `hold` ms – default 10 –, rele
 most 60000). Keyboard keys and mouse buttons are allowed. Keys still held when a macro ends are
 released.
 
+## Profile export
+
+*Since 1.9.0.* *Manage > Export...* in the application writes a profile together with the macros
+it plays:
+
+```json
+{
+  "gkeyConfigExport": 1,
+  "model": "g13",
+  "profile": { "name": "Shared", "modes": { "M1": { "G1": { "type": "macro", "macro": "Hello" } } } },
+  "macros": [ { "name": "Hello", "steps": [ { "tap": "KEY_H" } ] } ]
+}
+```
+
+`profile` and each entry of `macros` have the formats above. *Manage > Import...* also accepts a
+plain profile file; it belongs to the device shown.
+
 ## Settings
 
 ```json

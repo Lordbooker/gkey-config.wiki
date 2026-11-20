@@ -8,7 +8,7 @@ saved immediately and applied by the daemon; there is no "apply" button.
 | Element | Purpose |
 |---|---|
 | Device | the device to edit; untested devices are marked *(untested)* |
-| Profile, Manage | choose the active profile; new, duplicate, rename, delete |
+| Profile, Manage | choose the active profile; new, duplicate, rename, delete, export, import |
 | Layer M1–M3 | the layer shown and edited; switches the device as well |
 | Device picture | click a key to edit it; bound keys carry a dot, pressed keys light up |
 | Tabs | Key, Backlight, Stick (G13), LCD (devices with LCD), Macros |
@@ -43,6 +43,24 @@ choice is yours. It is stored with the other settings of the application, not in
 * Profiles can be switched in the application, from the tray, by a key on the device, or from a
   script ([[Scripting with D-Bus]]).
 
+### Export and import
+
+*Since 1.9.0.* *Manage > Export...* saves the selected profile into one `.json` file, together
+with the device model and every macro the profile plays. Use it to share a profile or to keep a
+copy. *Manage > Import...* reads such a file, or a plain profile file from the profile directory.
+
+* The profile is imported for the device it was exported from. If another device is shown, the
+  application switches to that device. A plain profile file belongs to the device shown.
+* Nothing that exists is overwritten:
+  * If a profile of that name exists, the application asks for a new name and suggests
+    "Name (2)".
+  * A macro from the file that exists with the same name, steps and description is used as it is.
+  * A macro whose name is taken by a different macro is saved as "Name (2)" (or the next free
+    number), and the imported profile plays that copy. Your own macro stays unchanged.
+* A summary lists the new macros, the macros used as they were and the copies.
+* Bindings for keys the device does not have are kept but inactive, and the summary counts them.
+* Files larger than 4 MiB are refused. The format is described in [[Files and formats]].
+
 ## Key bindings
 
 The *Key* tab edits the selected key in the current layer:
@@ -75,6 +93,9 @@ The *Macros* tab holds the macro library, shared by all profiles and devices.
 * **Edit:** steps are *press*, *release*, *tap* (press and release) and *wait*. Times can be edited
   in place, all waits can be set at once, steps can be inserted, moved and removed.
 * **Play on device** runs the macro through the daemon.
+* **Rename** *(since 1.9.0)* gives the macro a new name. Keys bound to it keep playing it: their
+  bindings in all profiles of all devices are changed to the new name. The status bar shows how
+  many were changed. Unsaved changes of the macro are asked about first.
 * The repeat mode belongs to the binding, not to the macro, so one macro can be bound in different
   ways. Pressing the key again stops a running macro.
 * Switching profile or layer stops running macros and releases all keys.
