@@ -79,8 +79,10 @@ unticked.
 
 * CPU load from `/proc/stat`, RAM from `/proc/meminfo` (used = total − available).
 * CPU temperature: AMD (`k10temp`, `zenpower`) or Intel (`coretemp`).
-* GPU: AMD graphics cards with the `amdgpu` driver – load, VRAM and temperature of the card with
-  the most VRAM. Intel graphics have no load value in sysfs; NVIDIA is not supported yet.
+* GPU: load, VRAM and temperature. AMD graphics cards with the `amdgpu` driver: the card with the
+  most VRAM. *Since 1.10.0* also NVIDIA GPUs (through NVML, see below); with an AMD and an NVIDIA
+  GPU the one with more VRAM is shown (AMD on a tie). Not on NVIDIA GPUs with runtime power
+  management (laptops), see below. Intel graphics have no load value in sysfs.
 * Without a supported GPU the page shows CPU, RAM and swap (if configured).
 * The values are refreshed once per second, only while the page is shown.
 
@@ -112,6 +114,11 @@ unticked.
 * NVIDIA: the first GPU, read through NVML (`libnvidia-ml.so.1`), which comes with the proprietary
   NVIDIA driver (on Arch `nvidia-utils`); nouveau is not supported. NVML gives consumer cards no
   hotspot or memory temperature. Not tested on hardware yet – feedback is welcome.
+* NVIDIA, *since 1.10.0*: NVML is only loaded when sysfs shows an NVIDIA graphics device. A GPU that
+  the kernel has put to sleep is not woken; the page shows `NVIDIA GPU asleep`. On GPUs with
+  runtime power management (`power/control` = `auto`, e.g. laptops with hybrid graphics) the system
+  page does not use NVML, and NVML is closed again when the NVIDIA page is left, so that the GPU
+  can sleep.
 * Values the driver does not report are shown as `--` or left out. Without the GPU the page shows
   the reason, e.g. `no NVIDIA driver (NVML)`.
 * Values are refreshed once per second, only while the page is shown.
