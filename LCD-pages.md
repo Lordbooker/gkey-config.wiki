@@ -1,6 +1,6 @@
 # LCD pages
 
-Devices with LCD: [[Logitech G13]] (tested), [[Logitech G510]], [[Logitech G15]],
+Devices with LCD: [[Logitech G13]], [[Logitech G15]] (tested), [[Logitech G510]],
 [[Logitech G15 v2]] (untested). The LCD is monochrome, 160 × 43 pixels.
 
 ![LCD tab with preview](https://raw.githubusercontent.com/Lordbooker/gkey-config/main/docs/images/tab-lcd.png)

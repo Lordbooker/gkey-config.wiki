@@ -3,10 +3,14 @@
 The **first version** of the G15 with 18 G keys. For the later model with six G keys see
 [[Logitech G15 v2]].
 
-**Status:** untested – described from the kernel driver `hid-lg-g15`, no test hardware. Supported
-by the kernel since Linux 5.5. USB ID `046d:c222`.
+**Status:** supported, tested by a user. Supported by the kernel since Linux 5.5. USB ID
+`046d:c222`.
 
-Feedback from G15 owners is very welcome, see [[Troubleshooting]].
+Tested with gkey-config 1.10.1 on CachyOS (Linux 7.3.8, KDE Plasma 6.8.4, Wayland) on a G15 of the
+first generation with blue backlight
+([issue #49](https://github.com/Lordbooker/gkey-config/issues/49)): device detection, all 18 G
+keys, M1–M3, key backlight, LCD with start animation and all pages, text from scripts, macro
+recording with MR including timing, macro playback, and start after login and after a reboot.
 
 ## Keys
 
@@ -22,8 +26,8 @@ gkey-config only uses the keyboard's gaming-key interface; the normal keys are n
 
 ## LCD
 
-Monochrome, 160 × 43 pixels, same pages as on the G13 – see [[LCD pages]]. The LCD output has not
-been tested on a G15 yet.
+Monochrome, 160 × 43 pixels, same pages as on the G13 – see [[LCD pages]]. Tested on a G15
+(issue #49).
 
 ## Backlight
 

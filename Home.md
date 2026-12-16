@@ -11,7 +11,7 @@ the configured keys, key combinations and macros through a virtual input device;
 |---|---|---|
 | Logitech G13 | supported, tested | [[Logitech G13]] |
 | Logitech G510 | untested (no test hardware) | [[Logitech G510]] |
-| Logitech G15 (first version) | untested (no test hardware) | [[Logitech G15]] |
+| Logitech G15 (first version) | supported, tested by a user | [[Logitech G15]] |
 | Logitech G15 v2 | untested (no test hardware) | [[Logitech G15 v2]] |
 | Logitech G11 | untested (no test hardware) | [[Logitech G11]] |
 
