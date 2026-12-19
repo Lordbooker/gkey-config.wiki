@@ -5,7 +5,7 @@ its D-Bus API.
 
 ## gkeyctl
 
-*Available in the first release after 1.10.1; not part of 1.10.1 and older.*
+*Since version 1.11.0.*
 
 ```bash
 gkeyctl status                       # daemon, devices, active profile and layer, macros
