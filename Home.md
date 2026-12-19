@@ -25,6 +25,6 @@ whether it works – see [[Troubleshooting]].
 * [[Usage]] – profiles, layers, key bindings, macros, backlight, tray icon
 * [[LCD pages]] – start animation and the page after it, status, system, CPU, AMD and NVIDIA GPU,
   clock and text page
-* [[Scripting with D-Bus]] – control the daemon from scripts
+* [[Scripting with D-Bus]] – control the daemon from scripts (`gkeyctl`, D-Bus)
 * [[Files and formats]] – where profiles and macros live, file formats
 * [[Troubleshooting]] – logs, diagnosis, reporting problems
