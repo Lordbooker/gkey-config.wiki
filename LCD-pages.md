@@ -15,7 +15,7 @@ Devices with LCD: [[Logitech G13]], [[Logitech G15]] (tested), [[Logitech G510]]
 | System | load of CPU, RAM, GPU and VRAM as bars with percentages; CPU and GPU temperature, used RAM and VRAM |
 | CPU | load, all CPU temperatures, the clock of each logical CPU (thread) as a bar; off by default |
 | AMD GPU | load, core and memory clock, all temperatures, VRAM, power, fan; off by default |
-| NVIDIA GPU | load, core and memory clock, temperature, VRAM, power, fan; off by default, untested |
+| NVIDIA GPU | load, core and memory clock, temperature, VRAM, power, fan; off by default |
 | Clock | time with seconds, day and date in your language |
 | Text | text from scripts, up to five lines ([[Scripting with D-Bus]]) |
 
